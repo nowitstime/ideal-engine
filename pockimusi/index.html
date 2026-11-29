@@ -88,6 +88,19 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
 .legend span{font-size:13px;color:var(--soft);text-transform:none;letter-spacing:0;font-family:"Inter",sans-serif}
 .get{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--gold);color:var(--gold);padding:12px 20px;border-radius:6px;text-decoration:none;font:500 13px "Chakra Petch",sans-serif;letter-spacing:.16em;text-transform:uppercase}
 .get:hover{background:#e8c66a1a}
+.get.solid{background:var(--gold);color:var(--ink)}
+.get.solid:hover{background:#f1d68c}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.web{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px 40px;padding:26px;margin-bottom:44px;border:1px dashed #e8c66a99;border-radius:12px;background:#0b0e1ccc}
+.badge{display:inline-flex;align-items:center;gap:8px;font:700 11px "Chakra Petch",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#1a1204;background:#f5b23d;padding:5px 10px;border-radius:4px;margin-bottom:12px}
+.web p{margin:0 0 12px;color:var(--soft)}
+.limits{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.limits li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;font-size:14px;color:var(--soft)}
+.limits li::before{content:"!";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#f5b23d33;color:#f5b23d;font:700 11px "Chakra Petch",sans-serif}
+.limits b{color:var(--ivory);font-weight:600}
+.keys{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:13px;color:var(--soft);align-items:center;margin-top:16px}
+.keys kbd{font:500 12px "IBM Plex Mono",monospace;color:var(--ivory);border:1px solid #ffffff2a;border-bottom-width:3px;border-radius:5px;padding:2px 7px;background:#05060d;justify-self:start}
+@media (max-width:760px){.web{grid-template-columns:1fr;padding:18px}}
 .foot{border-top:1px solid var(--rule);color:var(--dim)}
 @media (max-width:760px){.top,.consts,.orbit{grid-template-columns:1fr}.lib{grid-template-columns:repeat(2,minmax(0,1fr))}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}.astro{max-width:300px}}
 </style>
@@ -105,7 +118,8 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
       </div>
       <div>
         <p class="lede">Every instrument turns the same D-pad and four buttons into a new way to play. You learn one by pressing buttons, not by reading menus.</p>
-        <div class="spec ch"><span>RG35XX Plus</span><span>640×480</span><span>LÖVE 11.5</span><span>No touchscreen</span></div>
+        <div class="spec ch"><span>RG35XX Plus</span><span>Windows · Mac · Linux</span><span>Browser test build</span><span>No touchscreen</span></div>
+        <div class="ctas"><a class="get solid" href="https://github.com/nowitstime/pockimusi/releases">✦ Download</a><a class="get" href="#try">Try it in your browser</a></div>
       </div>
     </section>
 
@@ -115,6 +129,31 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
       <div class="say2"><b id="ctlName">Chord harp</b><span id="ctlDesc"></span></div>
     </section>
     <p class="hint">Pick an instrument above to see what the D-pad, face buttons and shoulder buttons do on it. Labels match the app.</p>
+
+    <section class="web" id="try" aria-labelledby="tryTitle">
+      <div>
+        <span class="badge">✦ Test build · rough edges</span>
+        <h3 class="big" id="tryTitle">Try it in your browser.</h3>
+        <p>There's an early web version so you can try Pockimusi without a handheld. It's a test build, so expect parts of it not to work. The page around it is plain for now and getting a redesign soon.</p>
+        <p>For the full experience, download a release for your handheld or computer.</p>
+        <div class="ctas"><a class="get solid" href="https://nowitstime.github.io/pockimusi/">Open the test build →</a><a class="get" href="https://github.com/nowitstime/pockimusi/releases">Download a release</a></div>
+      </div>
+      <div>
+        <h2 class="sec">Known limits in the browser</h2>
+        <ul class="limits">
+          <li><span><b>Track effects are off.</b> Browsers can't run the effects engine, so the FX slots (Tone, Echo, Space, Chorus and the rest) do nothing. Only Drive works.</span></li>
+          <li><span><b>Some screens may not work yet.</b> If something doesn't respond or breaks, the native build is the reference.</span></li>
+          <li><span><b>Click the game screen first</b> so it picks up the keyboard. A plugged-in gamepad feels closest to the handheld.</span></li>
+        </ul>
+        <div class="keys">
+          <span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></span><span>D-pad</span>
+          <span><kbd>J</kbd> <kbd>K</kbd> <kbd>U</kbd> <kbd>I</kbd></span><span>B · A · Y · X</span>
+          <span><kbd>Q</kbd> <kbd>E</kbd></span><span>L1 · R1</span>
+          <span><kbd>Shift</kbd> <kbd>Space</kbd></span><span>L2 record · R2 live FX</span>
+          <span><kbd>Tab</kbd> <kbd>Enter</kbd></span><span>Select · Start</span>
+        </div>
+      </div>
+    </section>
 
     <h2 class="sec">✦ Featured instruments</h2>
     <div class="consts">
@@ -178,9 +217,9 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
         <h3 class="big">Hard to play a wrong note.</h3>
         <div class="rules">
           <div><i>✦</i><b>Notes follow the key</b><span>Pitched instruments play scale degrees and can follow the chord lane, so every note lands in key.</span></div>
-          <div><i>✦</i><b>Same grammar on every track</b><span>Left thumb shapes pitch or expression, right thumb triggers, shoulder buttons modify, R2 records. Learn the layout once.</span></div>
+          <div><i>✦</i><b>Same grammar on every track</b><span>Left thumb shapes pitch or expression, right thumb triggers, shoulder buttons modify, L2 records. Learn the layout once.</span></div>
           <div><i>✦</i><b>Playable without looking</b><span>The screen confirms what you did. You never need it to do it.</span></div>
-          <div><i>✦</i><b>The loop is always rolling</b><span>Recording is a gesture, not a menu. Press R2 and play.</span></div>
+          <div><i>✦</i><b>The loop is always rolling</b><span>Recording is a gesture, not a menu. Tap L2 and play.</span></div>
         </div>
       </div>
     </section>
@@ -189,9 +228,9 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
       <div><kbd>D-pad</kbd><span>Degree, harmony or expression</span></div>
       <div><kbd>A B X Y</kbd><span>Triggers: the instrument's four voices</span></div>
       <div><kbd>L1 · R1</kbd><span>Octave, stroke or breath</span></div>
-      <div><kbd>R2</kbd><span>Record into the rolling loop</span></div>
+      <div><kbd>L2 · R2</kbd><span>Record into the loop · live FX</span></div>
     </div>
-    <p><a class="get" href="https://github.com/nowitstime/pockimusi">✦ Get it on GitHub</a></p>
+    <div class="ctas" style="margin-bottom:8px"><a class="get solid" href="https://github.com/nowitstime/pockimusi/releases">✦ Download a release</a><a class="get" href="https://nowitstime.github.io/pockimusi/">Try the test build</a><a class="get" href="https://github.com/nowitstime/pockimusi">Source on GitHub</a></div>
   </main>
   <footer class="foot ch" style="font-size:12px"><span>LÖVE 11.5 · PortMaster · all sounds made in code</span><a href="../typeflow/index.html">TypeFlow ✦</a></footer>
 </div>
