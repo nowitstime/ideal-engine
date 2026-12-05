@@ -69,6 +69,18 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
 .lib figcaption b{font:500 14px "Chakra Petch",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--k)}
 .lib figcaption span{font-size:13px;color:var(--soft)}
 .also{margin:18px 0 0;font-size:14px;color:var(--soft)}
+.studio{padding-block:30px 34px;border-top:1px solid var(--rule)}
+.studio .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;align-items:end;margin-bottom:18px}
+.studio .head p{margin:0;color:var(--soft);max-width:52ch}
+.stu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.stu figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.stu figure.wide{grid-column:span 2;grid-row:span 2}
+.stu img{border:1px solid color-mix(in srgb,var(--k) 40%,transparent);border-radius:4px}
+.stu figcaption,.stu .note div{display:flex;flex-direction:column}
+.stu b{font:500 14px "Chakra Petch",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--k)}
+.stu span{font-size:13px;color:var(--soft)}
+.stu .note{grid-column:span 2;align-self:center;justify-content:center;padding:18px;border:1px dashed color-mix(in srgb,var(--k) 50%,transparent);border-radius:6px}
+@media (max-width:760px){.stu{grid-template-columns:1fr}.stu figure.wide,.stu .note{grid-column:auto;grid-row:auto}}
 .also b{color:var(--ivory);font-weight:500}
 
 /* Harmony chart, lower down */
@@ -118,7 +130,7 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
       </div>
       <div>
         <p class="lede">Every instrument turns the same D-pad and four buttons into a new way to play. You learn one by pressing buttons, not by reading menus.</p>
-        <div class="spec ch"><span>RG35XX Plus</span><span>Windows · Mac · Linux</span><span>Browser test build</span><span>No touchscreen</span></div>
+        <div class="spec ch"><span>RG35XX Plus</span><span>Steam Deck</span><span>Windows · Mac · Linux</span><span>Browser test build</span></div>
         <div class="ctas"><a class="get solid" href="https://github.com/nowitstime/pockimusi/releases">✦ Download</a><a class="get" href="#try">Try it in your browser</a></div>
       </div>
     </section>
@@ -141,7 +153,7 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
       <div>
         <h2 class="sec">Known limits in the browser</h2>
         <ul class="limits">
-          <li><span><b>Track effects are off.</b> Browsers can't run the effects engine, so the FX slots (Tone, Echo, Space, Chorus and the rest) do nothing. Only Drive works.</span></li>
+          <li><span><b>Use a recent browser.</b> The full sound engine, with all 16 effects, runs in up-to-date Chrome, Edge, Firefox and Safari. Older browsers fall back to a simpler engine without effects.</span></li>
           <li><span><b>Some screens may not work yet.</b> If something doesn't respond or breaks, the native build is the reference.</span></li>
           <li><span><b>Click the game screen first</b> so it picks up the keyboard. A plugged-in gamepad feels closest to the handheld.</span></li>
         </ul>
@@ -181,7 +193,7 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
 
     <section class="more">
       <div class="head">
-        <div><h2 class="sec">✦ And many more</h2><h3 class="big">More than a dozen ways to play.</h3></div>
+        <div><h2 class="sec">✦ And many more</h2><h3 class="big">Thirteen ways to play.</h3></div>
         <p>Any instrument can go in any of the four track slots. Swap one in and the same buttons do something new.</p>
       </div>
       <div class="lib">
@@ -192,7 +204,21 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
         <figure style="--k:#c58cff"><img src="../assets/img/pocki-wobble.webp" alt="Wobble instrument"><figcaption><b>Wobble</b><span>Bass that wobbles in time with the loop.</span></figcaption></figure>
         <figure style="--k:#f5b23d"><img src="../assets/img/pocki-breaks.webp" alt="Breaks instrument"><figcaption><b>Breaks</b><span>Jump between slices of a drum break.</span></figcaption></figure>
       </div>
-      <p class="also">Also in the library: <b>Pad</b>, <b>Lead</b> and <b>Hand Drums</b>, plus a chord lane that sits above all four tracks.</p>
+      <p class="also">Also in the library: <b>Pad</b>, <b>Lead</b> and <b>Hand Drums</b>, plus a chord lane that sits above all four tracks and the others follow.</p>
+    </section>
+
+    <section class="studio">
+      <div class="head">
+        <div><h2 class="sec">✦ The studio</h2><h3 class="big">Shape it, mix it, arrange it.</h3></div>
+        <p>Every sound is synthesized live by Pockimusi's own engine. No samples: 43 synth patches, including a custom synth you build yourself, and 40 drums.</p>
+      </div>
+      <div class="stu">
+        <figure class="wide" style="--k:#ff5a5f"><img src="../assets/img/pocki-fx-rows.webp" alt="Track page with four effect slots and the Drive effect's gain and tone knobs"><figcaption><b>Four effect slots per track</b><span>Pick from 16 stereo effects, from Tone and Drive to Echo, Space, Tape and Shimmer. Each one has two knobs and a moon-phase gauge.</span></figcaption></figure>
+        <figure style="--k:#a487ff"><img src="../assets/img/pocki-fx-swap.webp" alt="Effect picker on the bass track"><figcaption><b>Swap effects on the fly</b><span>Flick through the rack without stopping the loop.</span></figcaption></figure>
+        <figure style="--k:#4fe0a6"><img src="../assets/img/pocki-mix-meters.webp" alt="Mix page with level faders, meters and mute buttons"><figcaption><b>Mix page</b><span>Levels, meters and mutes for every track, plus a master limiter.</span></figcaption></figure>
+        <figure style="--k:#3fe0c0"><img src="../assets/img/pocki-song-page.webp" alt="Song page chaining pattern A into pattern B"><figcaption><b>Song mode</b><span>Pattern slots A to Z, chained into a song without stopping the clock.</span></figcaption></figure>
+        <figure class="note" style="--k:#e8c66a"><div><b>Export loops as .wav</b><span>Save a loop as a 16 or 24-bit stereo .wav file, ready to drop into any other music app.</span></div></figure>
+      </div>
     </section>
 
     <section class="orbit">
@@ -232,7 +258,7 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
     </div>
     <div class="ctas" style="margin-bottom:8px"><a class="get solid" href="https://github.com/nowitstime/pockimusi/releases">✦ Download a release</a><a class="get" href="https://nowitstime.github.io/pockimusi/">Try the test build</a><a class="get" href="https://github.com/nowitstime/pockimusi">Source on GitHub</a></div>
   </main>
-  <footer class="foot ch" style="font-size:12px"><span>LÖVE 11.5 · PortMaster · all sounds made in code</span><a href="../typeflow/index.html">TypeFlow ✦</a></footer>
+  <footer class="foot ch" style="font-size:12px"><span>LÖVE 11.5 · C99 sound engine · no samples</span><a href="../typeflow/index.html">TypeFlow ✦</a></footer>
 </div>
 <script src="../assets/sky.js"></script>
 <script>
