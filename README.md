@@ -6,7 +6,7 @@ A small showcase site for my recent projects, hosted on GitHub Pages. Each proje
 | :-- | :-- | :-- |
 | `pockimusi/` | Pockimusi, a groovebox for the RG35XX Plus | `pockimusi` |
 | `typeflow/` | TypeFlow, a typing trainer and flow RPG | `typeflow` |
-| `empty-locket/` | Empty Locket, a pixel-art island game in progress | private |
+| `empty-locket/` | Empty Locket, a three-day time-loop island game in progress | private |
 | `aero-pop/` | Aero Pop, a bubble-popping idle game | `aero-pop` |
 | `shoot/` | Shoot, an Android prompt bar for the AI on your own PC | private |
 | `ricochet-press/` | Ricochet Press, a brick breaker roguelike | `silver-barnacle` |

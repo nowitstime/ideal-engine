@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Empty Locket · Ideal Engine</title>
-<meta name="description" content="A small pixel-art island that runs on a clock, from misty morning to lamplit night. In progress.">
+<meta name="description" content="Three days on a small island, then time starts over. Your locket keeps one thing. The rest you have to remember. In progress.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Empty Locket · An island on a clock">
-<meta property="og:description" content="A small pixel-art island that runs on a clock, from misty morning to lamplit night. In progress.">
+<meta property="og:title" content="Empty Locket · Three days, one keepsake">
+<meta property="og:description" content="Three days on a small island, then time starts over. Your locket keeps one thing. The rest you have to remember. In progress.">
 <meta property="og:image" content="https://nowitstime.github.io/ideal-engine/assets/img/locket-golden.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -35,6 +35,10 @@ body[data-hour=morning] .f-morning,body[data-hour=day] .f-day,body[data-hour=gol
 .hours button{font:400 24px/1 "Jersey 15",sans-serif;color:var(--ink);background:none;border:3px solid var(--line);padding:12px 6px;cursor:pointer}
 .hours button:hover{border-color:var(--ink)}
 .hours button[aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:var(--pickink)}
+.aim{padding-block:52px 8px;max-width:62ch}
+.aim h2{font-size:clamp(34px,5vw,52px);line-height:.95;margin-bottom:16px;text-wrap:balance}
+.aim p{margin:0 0 12px;font-size:17px;color:var(--soft)}
+.aim .status{font-weight:600;color:var(--ink)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px;padding-block:44px}
 h2{font-size:30px;line-height:1;margin:0 0 8px}
 .facts p,.shore p{margin:0;color:var(--soft)}
@@ -50,7 +54,7 @@ h2{font-size:30px;line-height:1;margin:0 0 8px}
   <main>
     <section class="top">
       <h1>Empty<br>Locket</h1>
-      <p class="lede">A small pixel-art island that runs on a clock. Mist burns off in the morning, the light turns gold, the lamps come on, and the islanders carry on with their day. It's still being built, so there's nothing to play here yet.</p>
+      <p class="lede">You have three days on a small island. Then the bell rings, everything stops, and it's the first morning again. Your locket can bring one thing back with you. The rest you have to remember.</p>
     </section>
     <figure class="scene">
       <div class="frames">
@@ -63,8 +67,13 @@ h2{font-size:30px;line-height:1;margin:0 0 8px}
         <button type="button" data-h="morning" aria-pressed="false">Morning</button><button type="button" data-h="day" aria-pressed="false">Day</button><button type="button" data-h="golden" aria-pressed="true">Golden hour</button><button type="button" data-h="night" aria-pressed="false">Night</button>
       </div>
     </figure>
+    <section class="aim">
+      <h2>The aim: a game where what you learn is what gets you further</h2>
+      <p>Everyone on the island has somewhere to be, and some of them need your help. Work out who wants what, where they'll be and at what hour, then use it the next time round. Each run asks the same question: what's worth putting in the locket?</p>
+      <p class="status">Still being built, so there's nothing to play here yet.</p>
+    </section>
     <section class="facts">
-      <div><h2>One island</h2><p>A harbour, a village, woods, rice terraces and a mountain, all on one map about 190 screens in size. The hero is eight pixels wide.</p></div>
+      <div><h2>One small island</h2><p>A harbour, a village, woods, rice terraces and a mountain, all on one map about 190 screens in size. The hero is eight pixels wide.</p></div>
       <div><h2>Four tools</h2><p>A shield, a sword, a hook that pulls you across gaps, and an hourglass that takes you back a few seconds.</p></div>
       <div><h2>Painted by code</h2><p>Scripts paint the whole island once for each hour of the day, then the game fades between them.</p></div>
     </section>
