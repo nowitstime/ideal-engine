@@ -6,6 +6,9 @@ A small showcase site for my recent projects, hosted on GitHub Pages. Each proje
 | :-- | :-- | :-- |
 | `pockimusi/` | Pockimusi, a groovebox for the RG35XX Plus | `pockimusi` |
 | `typeflow/` | TypeFlow, a typing trainer and flow RPG | `typeflow` |
+| `empty-locket/` | Empty Locket, a pixel-art island game in progress | private |
+| `aero-pop/` | Aero Pop, a bubble-popping idle game | `aero-pop` |
+| `shoot/` | Shoot, an Android prompt bar for the AI on your own PC | private |
 | `ricochet-press/` | Ricochet Press, a brick breaker roguelike | `silver-barnacle` |
 | `darkcull/` | DarkCull, swipe-to-rate photo culling for darktable | `DarkCull` |
 | `octo/` | OCTO, a touch-first loop maker for the phone | `ideal-octo-tribble` |
@@ -44,6 +47,8 @@ One-time setup: in the repo's **Settings → Pages**, set **Source** to **GitHub
 
 ## Screenshot notes
 
-- Pockimusi screens come from `pockimusi/tools/screenshot.py`.
+- Pockimusi screens come from `tools/love_screenshot.py` in its repo, which draws with the real LÖVE renderer. A few scenes were adjusted for the current default tracks.
+- The Aero Pop screenshots use a seeded save, partway through the upgrades.
+- Empty Locket and Shoot are private repos: show screenshots only, and don't link to the code. Empty Locket shots stay in the harbour and village to avoid spoilers. Shoot shots use demo conversations; check new ones for real names, paths and photos.
 - The DarkCull screenshots use generated demo landscapes, not real photos. Swap them for your own shots when you can.
 - The TypeFlow Flow screenshot uses a seeded save with 220 words unlocked.
