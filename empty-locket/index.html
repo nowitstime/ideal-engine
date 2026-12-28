@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Empty Locket · Ideal Engine</title>
+<meta name="description" content="Three days on a small island, then time starts over. Your locket keeps one thing. The rest you have to remember. In progress.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Empty Locket · Three days, one keepsake">
+<meta property="og:description" content="Three days on a small island, then time starts over. Your locket keeps one thing. The rest you have to remember. In progress.">
+<meta property="og:image" content="https://nowitstime.github.io/ideal-engine/assets/img/locket-golden.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Jersey+15&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* Empty Locket: the page keeps the game's four hours. Choosing one relights the village and the page around it. Colours come from the game's own palettes. */
+:root{--bg:#d9b569;--ink:#2b2440;--soft:#4a3d4f;--line:#2b244055;--pick:#a92f2c;--pickink:#fff4d6}
+body[data-hour=morning]{--bg:#d3dcc0;--ink:#2f3b5c;--soft:#46506a;--line:#2f3b5c44;--pick:#a63d4f}
+body[data-hour=day]{--bg:#bccb98;--ink:#1f2f5c;--soft:#36446a;--line:#1f2f5c44;--pick:#a92f2c}
+body[data-hour=night]{--bg:#1c3266;--ink:#f6e7c1;--soft:#c3d0ea;--line:#f6e7c144;--pick:#f0a63c;--pickink:#1a2450;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,sans-serif;transition:background-color .5s,color .5s}
+.px,h1,h2,.brand{font-family:"Jersey 15",sans-serif;font-weight:400}
+.brand{font-size:20px}
+.top{display:grid;grid-template-columns:auto minmax(0,44ch);justify-content:space-between;align-items:end;gap:14px 40px;padding-block:10px 22px}
+h1{font-size:clamp(60px,11vw,132px);line-height:.8;margin:0}
+.lede{font-size:17px;margin:0;color:var(--soft)}
+.scene{margin:0;position:relative}
+.scene .frames{position:relative;aspect-ratio:16/9;border:4px solid #1b2446;background:#1b2446;overflow:hidden}
+.scene img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:0;transition:opacity .5s}
+body[data-hour=morning] .f-morning,body[data-hour=day] .f-day,body[data-hour=golden] .f-golden,body[data-hour=night] .f-night{opacity:1}
+.hours{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;gap:8px}
+.hours button{font:400 24px/1 "Jersey 15",sans-serif;color:var(--ink);background:none;border:3px solid var(--line);padding:12px 6px;cursor:pointer}
+.hours button:hover{border-color:var(--ink)}
+.hours button[aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:var(--pickink)}
+.aim{padding-block:52px 8px;max-width:62ch}
+.aim h2{font-size:clamp(34px,5vw,52px);line-height:.95;margin-bottom:16px;text-wrap:balance}
+.aim p{margin:0 0 12px;font-size:17px;color:var(--soft)}
+.aim .status{font-weight:600;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px;padding-block:44px}
+h2{font-size:30px;line-height:1;margin:0 0 8px}
+.facts p,.shore p{margin:0;color:var(--soft)}
+.shore{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px 36px;align-items:center;padding-block:8px 48px}
+.shore img{border:4px solid #1b2446;image-rendering:pixelated;width:100%}
+.foot{border-top:3px solid var(--line);color:var(--soft)}
+@media (max-width:760px){.top,.facts,.shore{grid-template-columns:1fr}.hours{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body data-hour="golden">
+<div class="in">
+  <header class="sitenav"><a class="brand" href="../index.html">← Ideal Engine</a><nav><a href="../aero-pop/index.html">Next →</a></nav></header>
+  <main>
+    <section class="top">
+      <h1>Empty<br>Locket</h1>
+      <p class="lede">You have three days on a small island. Then the bell rings, everything stops, and it's the first morning again. Your locket can bring one thing back with you. The rest you have to remember.</p>
+    </section>
+    <figure class="scene">
+      <div class="frames">
+        <img class="f-morning" src="../assets/img/locket-morning.webp" alt="" width="1200" height="675">
+        <img class="f-day" src="../assets/img/locket-day.webp" alt="" width="1200" height="675">
+        <img class="f-golden" src="../assets/img/locket-golden.webp" alt="The village market, with stalls, a well and stone lanterns" width="1200" height="675">
+        <img class="f-night" src="../assets/img/locket-night.webp" alt="" width="1200" height="675">
+      </div>
+      <div class="hours" id="hours" role="group" aria-label="Hour of the day" hidden>
+        <button type="button" data-h="morning" aria-pressed="false">Morning</button><button type="button" data-h="day" aria-pressed="false">Day</button><button type="button" data-h="golden" aria-pressed="true">Golden hour</button><button type="button" data-h="night" aria-pressed="false">Night</button>
+      </div>
+    </figure>
+    <section class="aim">
+      <h2>The aim: a game where what you learn is what gets you further</h2>
+      <p>Everyone on the island has somewhere to be, and some of them need your help. Work out who wants what, where they'll be and at what hour, then use it the next time round. Each run asks the same question: what's worth putting in the locket?</p>
+      <p class="status">Still being built, so there's nothing to play here yet.</p>
+    </section>
+    <section class="facts">
+      <div><h2>One small island</h2><p>A harbour, a village, woods, rice terraces and a mountain, all on one map about 190 screens in size. The hero is eight pixels wide.</p></div>
+      <div><h2>Four tools</h2><p>A shield, a sword, a hook that pulls you across gaps, and an hourglass that takes you back a few seconds.</p></div>
+      <div><h2>Painted by code</h2><p>Scripts paint the whole island once for each hour of the day, then the game fades between them.</p></div>
+    </section>
+    <section class="shore">
+      <img src="../assets/img/locket-harbour.webp" alt="The hero on the harbour pier beside a fishing boat" width="1200" height="675">
+      <div><h2>You arrive by the pier</h2><p>Play with a controller, a keyboard or your thumbs on a phone screen.</p></div>
+    </section>
+  </main>
+  <footer class="foot"><span>Phaser 4 · TypeScript · Python for the art</span><a href="../aero-pop/index.html">Aero Pop →</a></footer>
+</div>
+<script>
+const hours = document.getElementById('hours');
+hours.hidden = false;
+hours.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  document.body.dataset.hour = b.dataset.h;
+  for (const o of hours.children) o.setAttribute('aria-pressed', o === b);
+});
+</script>
+</body>
+</html>

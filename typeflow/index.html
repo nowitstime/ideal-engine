@@ -17,13 +17,16 @@
 <link rel="stylesheet" href="../assets/site.css">
 <style>
 /* TypeFlow: OLED black, the cyan caret, and a glow that rises with typing speed, like the app. */
-:root{color-scheme:dark;--bg:#000;--bg2:#070b10;--cy:#38bdf8;--sub:#526071;--line:#1a2332;--txt:#f1f5f9;--soft:#94a3b8;--err:#f87171;--glow:0}
+:root{color-scheme:dark;--bg:#000;--bg2:#070b10;--cy:#38bdf8;--sub:#8291a5;--line:#1a2332;--txt:#f1f5f9;--soft:#94a3b8;--err:#f87171;--glow:0}
 body{background:var(--bg);color:var(--txt);font-family:"Inter",system-ui,sans-serif}
 .aura{position:absolute;left:0;right:0;top:-120px;height:760px;background:radial-gradient(50% 50% at 50% 50%,#0ea5e9,transparent 70%);opacity:calc(.12 + var(--glow)*.55);filter:blur(30px);transition:opacity .4s;pointer-events:none}
 .brand{font:700 15px "JetBrains Mono",monospace}.brand b{color:var(--cy)}
 .sitenav nav{font:400 12px "JetBrains Mono",monospace;color:var(--sub)}
 .typer{padding-block:48px 48px;display:flex;flex-direction:column;align-items:center}
-h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+h1{font:700 clamp(26px,4vw,36px)/1.1 "JetBrains Mono",monospace;color:var(--cy);margin:0 0 8px}
+.what{margin:0 0 30px;color:var(--soft);font-size:16px;text-align:center;max-width:46ch}
+.try{margin:-14px 0 24px;font:400 12px "JetBrains Mono",monospace;color:var(--sub)}
+@media (hover:none){.try{display:none}}
 .flowchip{font:700 12px "JetBrains Mono",monospace;color:var(--cy);border:1px solid #38bdf866;background:#03121c;border-radius:6px;padding:6px 10px;display:flex;gap:10px;align-items:center}
 .flowchip i{display:block;width:90px;height:3px;background:#0f2a3a;border-radius:2px;overflow:hidden}
 .flowchip i b{display:block;height:100%;width:calc(var(--glow)*100%);background:linear-gradient(90deg,#38bdf8,#a5f3fc);transition:width .3s}
@@ -37,17 +40,17 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .tbtn{display:inline-block;margin-top:26px;border:1px solid var(--cy);color:var(--cy);padding:12px 22px;border-radius:6px;font:700 13px "JetBrains Mono",monospace;text-decoration:none;box-shadow:0 0 24px -6px var(--cy)}
 .tbtn:hover{background:#38bdf81a}
 h2{font:700 12px "JetBrains Mono",monospace;color:var(--cy);text-transform:uppercase;letter-spacing:.16em;margin:0 0 14px}
-.shots2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-bottom:56px}
+.shots2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:56px}
 .shots2 figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg2)}
 .shots2 figure.glow{box-shadow:0 0 80px -20px #38bdf8}
 .shots2 img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .shots2 figcaption{font:400 12px "JetBrains Mono",monospace;color:var(--soft);padding:10px 14px;border-top:1px solid var(--line)}
 .shots2 figcaption b{color:var(--cy);font-weight:400}
 .kb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;margin-bottom:48px}
-.keys{display:flex;flex-direction:column;gap:6px;font:500 13px "JetBrains Mono",monospace;overflow-x:auto}
+.keys{display:flex;flex-direction:column;gap:6px;font:500 13px "JetBrains Mono",monospace}
 .keys .r{display:flex;gap:6px}
 .keys .r:nth-child(2){padding-left:18px}.keys .r:nth-child(3){padding-left:40px}
-.keys span{flex:0 0 auto;width:clamp(26px,4.2vw,44px);aspect-ratio:1;display:grid;place-items:center;border-radius:6px;border:1px solid var(--line);color:var(--soft);background:var(--bg2)}
+.keys span{flex:0 1 44px;min-width:0;aspect-ratio:1;display:grid;place-items:center;border-radius:6px;border:1px solid var(--line);color:var(--soft);background:var(--bg2)}
 .keys span[data-b]{color:#000;border-color:transparent}
 .buckets{display:flex;flex-direction:column;gap:10px}
 .buckets div{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px}
@@ -70,12 +73,14 @@ h2{font:700 12px "JetBrains Mono",monospace;color:var(--cy);text-transform:upper
 <body>
 <div class="aura" aria-hidden="true"></div>
 <div class="in">
-  <header class="sitenav"><a class="brand" href="../index.html">← ideal-<b>engine</b></a><nav><a href="https://github.com/nowitstime/typeflow">github</a><a href="../ricochet-press/index.html">next →</a></nav></header>
+  <header class="sitenav"><a class="brand" href="../index.html">← ideal-<b>engine</b></a><nav><a href="https://github.com/nowitstime/typeflow">github</a><a href="../empty-locket/index.html">next →</a></nav></header>
   <main>
     <section class="typer">
       <h1>TypeFlow</h1>
+      <p class="what">A typing trainer you play like a game. Start with one word and unlock 1,000 as you get faster. Best with a real keyboard.</p>
       <div class="flowchip"><span id="tfX">1.0× flow</span><i><b></b></i></div>
       <div class="line" id="tfLine" aria-label="feel the keys settle under your hands as the words begin to flow"></div>
+      <p class="try" id="tfTry">Start typing the line to take over.</p>
       <div class="wpm"><div><b id="tfW">0</b><span>wpm</span></div><div><b>1,000</b><span>words</span></div><div><b>5</b><span>finger groups</span></div><div><b>0</b><span>dependencies</span></div></div>
       <a class="tbtn" href="https://nowitstime.github.io/typeflow/">start typing ↵</a>
     </section>
@@ -109,7 +114,7 @@ h2{font:700 12px "JetBrains Mono",monospace;color:var(--cy);text-transform:upper
       <div><h3>armory</h3><p>Unlock caret effects, themes and flow visuals as you play.</p></div>
     </div>
   </main>
-  <footer class="foot"><span>vanilla js · zero dependencies</span><a href="../ricochet-press/index.html">ricochet press →</a></footer>
+  <footer class="foot"><span>vanilla js · zero dependencies</span><a href="../empty-locket/index.html">empty locket →</a></footer>
 </div>
 <script>
 (function () {
@@ -132,16 +137,34 @@ h2{font:700 12px "JetBrains Mono",monospace;color:var(--cy);text-transform:upper
     line.innerHTML = h;
   };
   const setGlow = (g) => { root.style.setProperty('--glow', g.toFixed(2)); x.textContent = (1 + g * 2.6).toFixed(1) + '× flow'; };
+  // The visitor can take over the line: a letter key stops the demo
+  let live = false, pos = 0, bad = '', began = 0;
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('a,button') || line.getBoundingClientRect().bottom < 0) return;
+    if (live && e.key === 'Escape') { live = false; restart(); return; }
+    if (live && e.key === 'Backspace') { e.preventDefault(); if (bad) bad = ''; else pos = Math.max(0, pos - 1); render(pos, bad); return; }
+    if (e.key.length !== 1 || (!live && !/[a-z]/i.test(e.key))) return;
+    e.preventDefault();
+    if (!live || pos >= target.length) { live = true; pos = 0; bad = ''; began = performance.now(); }
+    if (e.key.toLowerCase() === target[pos]) { pos++; bad = ''; } else bad = e.key === ' ' ? '_' : e.key.replace(/[<>&]/g, '?');
+    render(pos, bad);
+    const wpm = pos > 3 ? Math.round((pos / 5) / ((performance.now() - began) / 60000)) : 0;
+    w.textContent = wpm;
+    setGlow(bad ? 0.1 : Math.min(1, wpm / 90));
+  });
+  let restart = () => {};
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { render(target.length); w.textContent = '84'; setGlow(0.8); return; }
   let i = 0, typo = false, speed = 150, t0 = performance.now();
   const step = () => {
+    if (live) return;
     if (i === 19 && !typo) { typo = true; render(i, 'k'); setGlow(0.15); speed = 150; setTimeout(step, 450); return; }
     i++; render(i); speed = Math.max(45, speed * 0.965);
     w.textContent = Math.round((i / 5) / ((performance.now() - t0) / 60000)) || 0;
     setGlow(Math.min(1, Math.max(0, (150 - speed) / 105)));
     if (i < target.length) setTimeout(step, speed + Math.random() * 40);
-    else setTimeout(() => { i = 0; typo = false; speed = 150; t0 = performance.now(); setGlow(0); render(0); setTimeout(step, 600); }, 2200);
+    else setTimeout(restart, 2200);
   };
+  restart = () => { if (live) return; i = 0; typo = false; speed = 150; t0 = performance.now(); setGlow(0); render(0); setTimeout(step, 600); };
   setGlow(0); render(0); setTimeout(step, 500);
 })();
 </script>

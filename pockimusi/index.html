@@ -42,7 +42,7 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
 .pad .tabs button[aria-pressed="true"]{background:color-mix(in srgb,var(--k) 18%,transparent);border-color:color-mix(in srgb,var(--k) 60%,transparent);color:#fff}
 .pad .tabs button:focus-visible{outline:2px solid var(--k);outline-offset:2px}
 .pad .stage{padding:10px 12px 4px;overflow-x:auto}
-.pad svg{display:block;width:100%;min-width:560px;height:auto}
+.pad svg{display:block;width:100%;height:auto}
 .pad .say2{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;padding:12px 16px 16px;border-top:1px solid #ffffff12}
 .pad .say2 b{font:500 15px "Chakra Petch",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
 .pad .say2 span{color:var(--soft);font-size:14px;flex:1 1 30ch;min-width:0}
@@ -72,16 +72,22 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
 .studio{padding-block:30px 34px;border-top:1px solid var(--rule)}
 .studio .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;align-items:end;margin-bottom:18px}
 .studio .head p{margin:0;color:var(--soft);max-width:52ch}
-.stu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.stu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .stu figure{margin:0;display:flex;flex-direction:column;gap:8px}
-.stu figure.wide{grid-column:span 2;grid-row:span 2}
 .stu img{border:1px solid color-mix(in srgb,var(--k) 40%,transparent);border-radius:4px}
-.stu figcaption,.stu .note div{display:flex;flex-direction:column}
+.stu figcaption{display:flex;flex-direction:column}
 .stu b{font:500 14px "Chakra Petch",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--k)}
 .stu span{font-size:13px;color:var(--soft)}
-.stu .note{grid-column:span 2;align-self:center;justify-content:center;padding:18px;border:1px dashed color-mix(in srgb,var(--k) 50%,transparent);border-radius:6px}
-@media (max-width:760px){.stu{grid-template-columns:1fr}.stu figure.wide,.stu .note{grid-column:auto;grid-row:auto}}
+@media (max-width:760px){.stu{grid-template-columns:1fr}}
 .also b{color:var(--ivory);font-weight:500}
+.boot{padding-block:30px 34px;border-top:1px solid var(--rule)}
+.boot .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;align-items:end;margin-bottom:18px}
+.boot .head p{margin:0;color:var(--soft);max-width:52ch}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px}
+.ways b{font:500 15px "Chakra Petch",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ways p{margin:6px 0 10px;font-size:14px;color:var(--soft)}
+.ways a{font-size:14px;color:var(--ivory);text-underline-offset:3px}
+@media (max-width:760px){.ways{grid-template-columns:1fr}}
 
 /* Harmony chart, lower down */
 .orbit{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;align-items:center;padding-block:34px;border-top:1px solid var(--rule)}
@@ -101,6 +107,7 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
 .get{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--gold);color:var(--gold);padding:12px 20px;border-radius:6px;text-decoration:none;font:500 13px "Chakra Petch",sans-serif;letter-spacing:.16em;text-transform:uppercase}
 .get:hover{background:#e8c66a1a}
 .get.solid{background:var(--gold);color:var(--ink)}
+.get.solid:focus-visible{outline-color:var(--ivory)}
 .get.solid:hover{background:#f1d68c}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .web{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px 40px;padding:26px;margin-bottom:44px;border:1px dashed #e8c66a99;border-radius:12px;background:#0b0e1ccc}
@@ -114,7 +121,7 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
 .keys kbd{font:500 12px "IBM Plex Mono",monospace;color:var(--ivory);border:1px solid #ffffff2a;border-bottom-width:3px;border-radius:5px;padding:2px 7px;background:#05060d;justify-self:start}
 @media (max-width:760px){.web{grid-template-columns:1fr;padding:18px}}
 .foot{border-top:1px solid var(--rule);color:var(--dim)}
-@media (max-width:760px){.top,.consts,.orbit{grid-template-columns:1fr}.lib{grid-template-columns:repeat(2,minmax(0,1fr))}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}.astro{max-width:300px}}
+@media (max-width:760px){.top,.consts,.orbit{grid-template-columns:1fr}.lib{grid-template-columns:repeat(2,minmax(0,1fr))}.lib figure:last-child{grid-column:1/-1}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}.astro{max-width:300px}}
 </style>
 </head>
 <body>
@@ -129,8 +136,8 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
         <p class="say">POCK-ee-MOO-see · pocket + music</p>
       </div>
       <div>
-        <p class="lede">Every instrument turns the same D-pad and four buttons into a new way to play. You learn one by pressing buttons, not by reading menus.</p>
-        <div class="spec ch"><span>RG35XX Plus</span><span>Steam Deck</span><span>Windows · Mac · Linux</span><span>Browser test build</span></div>
+        <p class="lede">Every instrument turns the same D-pad and four buttons into a new way to play. You learn one by pressing buttons, not by reading menus. It's made for retro handhelds like the Anbernic RG35XX Plus, and it runs on a computer too.</p>
+        <div class="spec ch"><span>RG35XX Plus</span><span>Steam Deck</span><span>Windows · Mac · Linux</span><span>Android</span><span>Browser test build</span></div>
         <div class="ctas"><a class="get solid" href="https://github.com/nowitstime/pockimusi/releases">✦ Download</a><a class="get" href="#try">Try it in your browser</a></div>
       </div>
     </section>
@@ -146,7 +153,7 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
       <div>
         <span class="badge">✦ Test build · rough edges</span>
         <h3 class="big" id="tryTitle">Try it in your browser.</h3>
-        <p>There's an early web version so you can try Pockimusi without a handheld. It's a test build, so expect parts of it not to work. The page around it is plain for now and getting a redesign soon.</p>
+        <p>There's an early web version so you can try Pockimusi without a handheld. It's a test build, so expect parts of it not to work.</p>
         <p>For the full experience, download a release for your handheld or computer.</p>
         <div class="ctas"><a class="get solid" href="https://nowitstime.github.io/pockimusi/">Open the test build →</a><a class="get" href="https://github.com/nowitstime/pockimusi/releases">Download a release</a></div>
       </div>
@@ -203,8 +210,11 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
         <figure style="--k:#a487ff"><img src="../assets/img/pocki-roller.webp" alt="Roller instrument"><figcaption><b>Roller</b><span>Rolls and repeats at the speed you pick.</span></figcaption></figure>
         <figure style="--k:#c58cff"><img src="../assets/img/pocki-wobble.webp" alt="Wobble instrument"><figcaption><b>Wobble</b><span>Bass that wobbles in time with the loop.</span></figcaption></figure>
         <figure style="--k:#f5b23d"><img src="../assets/img/pocki-breaks.webp" alt="Breaks instrument"><figcaption><b>Breaks</b><span>Jump between slices of a drum break.</span></figcaption></figure>
+        <figure style="--k:#ff6fb5"><img src="../assets/img/pocki-lead.webp" alt="Lead and arp instrument"><figcaption><b>Lead &amp; Arp</b><span>Hold a melody, or let the arpeggiator run with it.</span></figcaption></figure>
+        <figure style="--k:#5fe39a"><img src="../assets/img/pocki-pad.webp" alt="Pad instrument"><figcaption><b>Pad</b><span>Slow chords you brighten and move with the D-pad.</span></figcaption></figure>
+        <figure style="--k:#ff9a4d"><img src="../assets/img/pocki-hands.webp" alt="Hand Drums instrument"><figcaption><b>Hand Drums</b><span>Two thumbs, eight pads.</span></figcaption></figure>
       </div>
-      <p class="also">Also in the library: <b>Pad</b>, <b>Lead</b> and <b>Hand Drums</b>, plus a chord lane that sits above all four tracks and the others follow.</p>
+      <p class="also">Above all four tracks sits the <b>chord lane</b>. Write a progression there and the other instruments follow it.</p>
     </section>
 
     <section class="studio">
@@ -213,11 +223,23 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
         <p>Every sound is synthesized live by Pockimusi's own engine. No samples: 43 synth patches, including a custom synth you build yourself, and 40 drums.</p>
       </div>
       <div class="stu">
-        <figure class="wide" style="--k:#ff5a5f"><img src="../assets/img/pocki-fx-rows.webp" alt="Track page with four effect slots and the Drive effect's gain and tone knobs"><figcaption><b>Four effect slots per track</b><span>Pick from 16 stereo effects, from Tone and Drive to Echo, Space, Tape and Shimmer. Each one has two knobs and a moon-phase gauge.</span></figcaption></figure>
+        <figure style="--k:#ff5a5f"><img src="../assets/img/pocki-fx-rows.webp" alt="Track page with four effect slots and the Drive effect's gain and tone knobs"><figcaption><b>Four effect slots per track</b><span>Pick from 16 stereo effects, from Tone and Drive to Echo, Space, Tape and Shimmer. Each one has two knobs and a moon-phase gauge.</span></figcaption></figure>
         <figure style="--k:#a487ff"><img src="../assets/img/pocki-fx-swap.webp" alt="Effect picker on the bass track"><figcaption><b>Swap effects on the fly</b><span>Flick through the rack without stopping the loop.</span></figcaption></figure>
         <figure style="--k:#4fe0a6"><img src="../assets/img/pocki-mix-meters.webp" alt="Mix page with level faders, meters and mute buttons"><figcaption><b>Mix page</b><span>Levels, meters and mutes for every track, plus a master limiter.</span></figcaption></figure>
-        <figure style="--k:#3fe0c0"><img src="../assets/img/pocki-song-page.webp" alt="Song page chaining pattern A into pattern B"><figcaption><b>Song mode</b><span>Pattern slots A to Z, chained into a song without stopping the clock.</span></figcaption></figure>
-        <figure class="note" style="--k:#e8c66a"><div><b>Export loops as .wav</b><span>Save a loop as a 16 or 24-bit stereo .wav file, ready to drop into any other music app.</span></div></figure>
+        <figure style="--k:#3fe0c0"><img src="../assets/img/pocki-song-page.webp" alt="Song page with pattern D queued after pattern B"><figcaption><b>Song mode</b><span>Pattern slots A to Z, chained into a song without stopping the clock.</span></figcaption></figure>
+      </div>
+      <p class="also"><b>Export loops as .wav.</b> Save a loop as a 16 or 24-bit stereo file, ready to drop into any other music app.</p>
+    </section>
+
+    <section class="boot" aria-labelledby="bootTitle">
+      <div class="head">
+        <div><h2 class="sec">✦ On the handheld</h2><h3 class="big" id="bootTitle">Switch it on and play.</h3></div>
+        <p>On an RG35XX Plus, Pockimusi can be the whole device. Put it on a spare microSD card and your usual card stays as it is.</p>
+      </div>
+      <div class="ways">
+        <div><b>SD card image</b><p>Boots straight into Pockimusi in about six seconds, with its own power, volume and brightness keys. Hold power and it saves, then turns off.</p><a href="https://github.com/nowitstime/pockimusi/releases/latest">Get the image</a></div>
+        <div><b>USB updater</b><p>Plug the handheld into a computer and open the updater in Chrome or Edge. It installs new versions and backs up your patterns over the cable.</p><a href="https://nowitstime.github.io/pockimusi/updater/">Open the updater</a></div>
+        <div><b>PortMaster</b><p>Prefer to keep muOS or Knulli? There's a PortMaster package that sits next to your other games.</p><a href="https://github.com/nowitstime/pockimusi/releases/latest">Get the package</a></div>
       </div>
     </section>
 
@@ -229,7 +251,7 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
           <g class="ring">
             <polygon points="250,40 398,102 460,250 398,398 250,460 102,398 40,250 102,102" fill="none" stroke="#9d93bf" stroke-opacity=".6"/>
             <g fill="#efe6cf"><use href="#spk" x="250" y="40"/><use href="#spk" x="398" y="102"/><use href="#spk" x="460" y="250"/><use href="#spk" x="398" y="398"/><use href="#spk" x="250" y="460"/><use href="#spk" x="102" y="398"/><use href="#spk" x="40" y="250"/><use href="#spk" x="102" y="102"/></g>
-            <g font-family="Chakra Petch, sans-serif" font-size="22" fill="#efe6cf" text-anchor="middle" dominant-baseline="middle"><text x="250" y="92">bVI</text><text x="356" y="144">iii</text><text x="408" y="250">V</text><text x="356" y="356">IVm</text><text x="250" y="408">vi</text><text x="144" y="356">bVII</text><text x="92" y="250">IV</text><text x="144" y="144">ii</text></g>
+            <g font-family="Chakra Petch, sans-serif" font-size="22" fill="#efe6cf" text-anchor="middle" dominant-baseline="middle"><text x="250" y="92">bVI</text><text x="356" y="144">iii</text><text x="408" y="250">V</text><text x="356" y="356">iv</text><text x="250" y="408">vi</text><text x="144" y="356">bVII</text><text x="92" y="250">IV</text><text x="144" y="144">ii</text></g>
           </g>
           <circle cx="250" cy="250" r="150" fill="none" stroke="#e8c66a" stroke-opacity=".7"/>
           <path d="M250 110 L268 232 L390 250 L268 268 L250 390 L232 268 L110 250 L232 232Z" fill="#e8c66a" fill-opacity=".12" stroke="#e8c66a"/>
@@ -242,7 +264,7 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
         <h2 class="sec">✦ Stays in orbit</h2>
         <h3 class="big">Hard to play a wrong note.</h3>
         <div class="rules">
-          <div><i>✦</i><b>Notes follow the key</b><span>Pitched instruments play scale degrees and can follow the chord lane, so every note lands in key.</span></div>
+          <div><i>✦</i><b>Notes follow the key</b><span>Pitched instruments play scale degrees and can follow the chord lane, so your notes stay in key.</span></div>
           <div><i>✦</i><b>Same grammar on every track</b><span>Left thumb shapes pitch or expression, right thumb triggers, shoulder buttons modify, L2 records. Learn the layout once.</span></div>
           <div><i>✦</i><b>Playable without looking</b><span>The screen confirms what you did. You never need it to do it.</span></div>
           <div><i>✦</i><b>The loop is always rolling</b><span>Recording is a gesture, not a menu. Tap L2 and play.</span></div>
@@ -266,7 +288,7 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
 // D-pad labels run clockwise from up: up, up-right, right, down-right, down, down-left, left, up-left.
 const DEG = ['5', '6', '7', '8', 'L5', '2', '3', '4'];
 const INSTRUMENTS = [
-  { id: 'harp', name: 'Chord harp', c: '#6fc3ff', l1: 'OCT −', r1: 'OCT +', dpad: ['bVI', 'iii', 'V', 'IVm', 'vi', 'bVII', 'IV', 'ii'], dcap: 'CHORD', fcap: 'STRINGS',
+  { id: 'harp', name: 'Chord harp', c: '#6fc3ff', l1: 'OCT −', r1: 'OCT +', dpad: ['bVI', 'iii', 'V', 'iv', 'vi', 'bVII', 'IV', 'ii'], dcap: 'CHORD', fcap: 'STRINGS',
     big: 'C', sub: 'I · OCT 0 · TRIAD', face: { n: 'C', w: 'G', e: 'E', s: 'C' }, desc: 'Choose a chord with the D-pad, then strum it on the face buttons.' },
   { id: 'drums', name: 'Drums', c: '#ff5a5f', l1: '1/4', r1: '1/8', dpad: ['ACCENT', 0, 'RATCHET', 0, 'GHOST', 0, 'FLAM', 0], dcap: 'EXPRESSION', fcap: 'PADS',
     big: 'KIT', sub: 'HOLD A DIRECTION · HIT A DRUM', face: { n: 'CLAP', w: 'SNARE', e: 'HAT', s: 'KICK' }, on: 's', desc: 'Four drums on the four face buttons. Hold a direction for accents, flams, ratchets or ghost notes.' },
@@ -278,7 +300,7 @@ const INSTRUMENTS = [
     big: 'E', sub: 'DEG 3 · OCT 0 · PLAIN', face: { n: '5', w: '7', e: '3', s: '1' }, on: 'e', desc: 'Roll your thumb around the scale, like turning a dial.' },
   { id: 'slide', name: 'Slide', c: '#7aa8ff', l1: 'OCT − / FAST', r1: 'OCT + / FAST', dpad: ['RISE', 0, 'STEP +', 0, 'FALL', 0, 'STEP −', 0], dcap: 'PITCH SLIDE', fcap: 'HOLD & DIVE',
     big: 'E+', sub: 'DEG 3+ · SNAP SOFT', face: { n: 'ACCENT', w: 'DIVE', e: 'SETTLE', s: 'NOTE' }, on: 's', desc: 'Steer the pitch instead of choosing it. The D-pad sets how it rises and falls.' },
-  { id: 'valves', name: 'Valves', c: '#f1d38a', l1: 'TONGUE', r1: 'BLOW', dpad: ['5TH', 0, '7TH', 0, 'OCT', 0, '3RD', 0], dcap: 'REGISTER', fcap: 'VALVES',
+  { id: 'valves', name: 'Valves', c: '#f1d38a', l1: 'TONGUE', r1: 'BLOW', dpad: ['5TH', 0, '7TH', 'OCT', 'L5', 0, '3RD', 0], dcap: 'REGISTER', fcap: 'VALVES',
     big: 'F', sub: '5TH · −1 SCALE · BLOW', face: { n: '−3', w: '−5', e: '−1', s: '−2' }, on: 'e', desc: 'Press fingerings like a brass player and blow with the shoulder buttons.' },
   { id: 'breaks', name: 'Breaks', c: '#f5b23d', l1: 'HALF', r1: 'DOUBLE', dpad: ['1', '2', '3', '4', '5', '6', '7', '8'], dcap: 'SLICE JUMP', fcap: 'MOVES',
     big: 'AMEN', sub: 'FUNK BREAKS · 2 BARS', face: { n: 'CHOKE', w: 'REV', e: 'STUT', s: 'PLAY' }, on: 's', desc: 'Jump between slices of a drum break and chop it up with the face buttons.' },
@@ -312,14 +334,20 @@ function pill(g, x, label, key, c, right) {
   g.appendChild(el('text', { x: right ? x + 152 : x + 48, y: 26, fill: '#efe6cf', 'font-family': FONT, 'font-size': 14, 'letter-spacing': 1, 'text-anchor': right ? 'end' : 'start', 'dominant-baseline': 'middle' }, label));
 }
 
+const narrow = matchMedia('(max-width:600px)');
+let current = INSTRUMENTS[0];
+narrow.addEventListener('change', () => draw(current));
+
 function draw(ins) {
+  current = ins;
   const c = ins.c;
   pad.style.setProperty('--c', c);
   svg.querySelectorAll('g').forEach((g) => g.remove());
-  const g = el('g', {});
+  const stacked = narrow.matches;
+  svg.setAttribute('viewBox', stacked ? '0 0 300 728' : '0 0 720 362');
+  let g = el('g', {});
   svg.appendChild(g);
   pill(g, 18, ins.l1, 'L1', c, false);
-  pill(g, 502, ins.r1, 'R1', c, true);
 
   // D-pad compass
   const [cx, cy] = [150, 192];
@@ -338,7 +366,9 @@ function draw(ins) {
   });
   g.appendChild(el('text', { x: cx, y: 354, fill: '#9d93bf', 'font-family': FONT, 'font-size': 13, 'letter-spacing': 2, 'text-anchor': 'middle' }, '← ' + ins.dcap + ' →'));
 
-  // Centre readout
+  // Centre readout, left out when the halves are stacked
+  g = el('g', stacked ? { display: 'none' } : {});
+  svg.appendChild(g);
   g.appendChild(el('text', { x: 360, y: 92, fill: '#efe6cf', 'font-family': FONT, 'font-size': 14, 'letter-spacing': 2, 'text-anchor': 'middle' }, ins.name.toUpperCase()));
   g.appendChild(el('line', { x1: 300, x2: 420, y1: 106, y2: 106, stroke: c, 'stroke-opacity': .3 }));
   g.appendChild(el('text', { x: 360, y: 196, fill: '#efe6cf', 'font-family': FONT, 'font-size': ins.big.length > 2 ? 40 : 64, 'text-anchor': 'middle', 'dominant-baseline': 'middle' }, ins.big));
@@ -347,6 +377,9 @@ function draw(ins) {
   g.appendChild(sparkle(398, 140, 18, c)).setAttribute('fill-opacity', .15);
 
   // Face buttons
+  g = el('g', stacked ? { transform: 'translate(-420 366)' } : {});
+  svg.appendChild(g);
+  pill(g, 502, ins.r1, 'R1', c, true);
   const [fx, fy] = [570, 192];
   octagon(g, fx, fy, 136, c);
   const at = { n: [fx, fy - 70], s: [fx, fy + 70], w: [fx - 70, fy], e: [fx + 70, fy] };
@@ -378,7 +411,7 @@ INSTRUMENTS.forEach((ins, i) => {
   });
   tabs.appendChild(b);
 });
-draw(INSTRUMENTS[0]);
+draw(current);
 </script>
 </body>
 </html>
