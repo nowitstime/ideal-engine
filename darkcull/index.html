@@ -26,6 +26,7 @@ h1{font:700 clamp(36px,6vw,70px)/1 "Inter",sans-serif;letter-spacing:-.04em;marg
 .lede{color:var(--mut);max-width:46ch;font-size:17px;margin:0 0 22px}
 .where{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .where span{font-size:12px;border:1px solid var(--edge);border-radius:999px;padding:6px 12px;color:#d1d5db}
+.safe{max-width:52ch;margin:0 0 22px;font-size:15px;color:var(--mut)}.safe b{color:var(--txt);font-weight:600}
 .open{display:inline-flex;gap:8px;align-items:center;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:8px}
 .open:hover{background:#2563eb}
 .dphone{width:min(100%,280px);justify-self:center;border:4px solid #1a1a1a;border-radius:30px;overflow:hidden;box-shadow:0 0 0 1px #2d3748,0 30px 80px -30px #3b82f6}
@@ -64,8 +65,9 @@ h3{font-size:clamp(24px,3.4vw,36px);letter-spacing:-.03em;margin:0 0 12px;line-h
     <section class="hero">
       <div>
         <h1>Cull a shoot before the coffee cools.</h1>
-        <p class="lede">One swipe per photo on your phone, one key per photo on your laptop. DarkCull keeps the next shots decoded and waiting, so there's no lag between a decision and the next frame. Ratings go straight into darktable sidecar files.</p>
-        <div class="where"><span>Phone, tablet or laptop</span><span>Works offline</span><span>Local folder or Google Drive</span><span>No account, no server</span></div>
+        <p class="lede">One swipe per photo on your phone, one key per photo on your laptop. DarkCull keeps the next shots decoded and waiting, so there's no lag between a decision and the next frame. Your ratings are ready when you open darktable, the free photo editor.</p>
+        <p class="safe"><b>Your photos are never changed or deleted.</b> A rating or a reject is saved in a small .xmp file beside the photo. If you already have one with edits in it, only the rating changes.</p>
+        <div class="where"><span>Phone, tablet or laptop</span><span>Works offline</span><span>Local folder or Google Drive</span><span>No DarkCull account or server</span></div>
         <a class="open" href="https://nowitstime.github.io/DarkCull/">Open DarkCull →</a>
       </div>
       <img class="dphone" src="../assets/img/darkcull-m2.webp" alt="Swiping up on a phone rates the photo five stars">
@@ -78,7 +80,7 @@ h3{font-size:clamp(24px,3.4vw,36px);letter-spacing:-.03em;margin:0 0 12px;line-h
       <div class="dir d-left"><span class="arr">←</span><b>★★★</b><small>maybe</small></div>
       <img src="../assets/img/darkcull-m3.webp" alt="Mid-swipe: the photo tilts and shows a 3 stars badge">
       <div class="dir d-right"><span class="arr">→</span><b>★★★★</b><small>good</small></div>
-      <div class="dir d-down"><span class="arr">↓</span><b>✕ Reject</b><small>reject</small></div>
+      <div class="dir d-down"><span class="arr">↓</span><b>✕ Reject</b><small>not this one</small></div>
     </div>
     <p class="compass-note">Long-press anywhere to undo.</p>
 
@@ -108,7 +110,7 @@ h3{font-size:clamp(24px,3.4vw,36px);letter-spacing:-.03em;margin:0 0 12px;line-h
     </section>
 
     <section class="xmpbox">
-      <div><h2>Into darktable</h2><h3>Your RAW files are never touched.</h3><p>Sync directly with a local folder (on your laptop or SD card) or Google Drive. Each rating creates or patches a sidecar file next to the RAW, so darktable reads your stars and rejects on import.</p></div>
+      <div><h2>Into darktable</h2><h3>Your RAW files are never touched.</h3><p>Sync directly with a local folder (on your laptop or SD card) or Google Drive. Drive is optional and asks you to sign in with Google. Each rating creates or patches a sidecar file next to the RAW, so darktable reads your stars and rejects on import.</p></div>
 <pre>&lt;rdf:Description rdf:about=""
   <u>xmp:Rating</u>="<em>5</em>"
   <u>darktable:history_end</u>="0"/&gt;

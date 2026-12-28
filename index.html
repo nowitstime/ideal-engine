@@ -34,7 +34,7 @@ h1{font:700 clamp(32px,5vw,56px)/1.02 "Space Grotesk",sans-serif;letter-spacing:
 .tile .cap{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;position:relative;z-index:1}
 .tile .t{font-size:20px;font-weight:700}
 .tile .d{font-size:13px;opacity:.8}
-.tile .tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.tile .tag{font-size:12px;opacity:.85}
 .t-octo{background:#F5F3EE;color:#1D1C1A}
 .t-octo .shot{background:#ECE9E2}
 .t-octo .shot img.ph{width:44%;box-shadow:0 0 0 1px #d8d4cb}
@@ -50,7 +50,8 @@ h1{font:700 clamp(32px,5vw,56px)/1.02 "Space Grotesk",sans-serif;letter-spacing:
 .t-rico .shot{background:radial-gradient(circle,#ff48b055 2px,transparent 2.5px) 0 0/10px 10px}
 .t-rico .shot img.ph{width:44%;border:2px solid #00a95c}
 .t-rico .t{text-shadow:2px 2px 0 #ff48b0aa;text-transform:uppercase}
-.t-rico .d{opacity:1}
+.t-rico .d,.t-rico .tag,.t-aero .tag,.t-shoot .tag{opacity:1}
+.t-pocki .tag{text-transform:none;font-family:"Inter",sans-serif}
 .t-locket{background:#1f3a6b;color:#f6e7c1}
 .t-locket .shot img{image-rendering:pixelated;object-position:42% 50%}
 .t-locket .t{font:400 28px/1 "Jersey 15",sans-serif;letter-spacing:.02em}
@@ -67,7 +68,6 @@ h1{font:700 clamp(32px,5vw,56px)/1.02 "Space Grotesk",sans-serif;letter-spacing:
 .t-type .t::after{content:"";display:inline-block;width:2px;height:1em;background:#38bdf8;margin-left:4px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
 .t-dark{background:#000;color:#f3f4f6;border:1px solid #1f2937}
 .t-dark .shot img.ph{width:42%;border-radius:14px;border:3px solid #1f2937}
-.t-dark .stars{color:#facc15;font-size:13px;letter-spacing:2px}
 .t-dark .t{font-weight:600}
 .foot{color:var(--muted);border-top:1px solid #dcd9d3;margin-top:24px}
 @media (max-width:900px){.tile,.tile.big{grid-column:span 3}}
@@ -81,14 +81,14 @@ h1{font:700 clamp(32px,5vw,56px)/1.02 "Space Grotesk",sans-serif;letter-spacing:
     <h1>Things I've been building lately.</h1>
     <p class="lede">Games, music tools and small apps for phones, handhelds and the browser.</p>
     <div class="tiles">
-      <a class="tile big t-pocki" href="pockimusi/index.html"><div class="shot"><canvas class="sky" data-n="160"></canvas><img src="assets/img/pocki-harp-play.webp" alt="Pockimusi chord harp screen"></div><div class="cap"><span class="tag">✦ RG35XX Plus · LÖVE</span><span class="t">Pockimusi</span><span class="d">A pocket groovebox you explore with a D-pad and four buttons</span></div></a>
-      <a class="tile big t-type" href="typeflow/index.html"><div class="shot"><img src="assets/img/typeflow-flow.webp" alt="TypeFlow glowing deep in flow"></div><div class="cap"><span class="t">typeflow</span><span class="d">Typing trainer that grows from one word to 1,000</span></div></a>
-      <a class="tile t-locket" href="empty-locket/index.html"><div class="shot"><img src="assets/img/locket-harbour-golden.webp" alt="Empty Locket harbour in golden evening light"></div><div class="cap"><span class="tag">In progress</span><span class="t">Empty Locket</span><span class="d">Three days on an island, and one thing you can keep</span></div></a>
-      <a class="tile t-aero" href="aero-pop/index.html"><div class="shot"><img src="assets/img/aero-play.webp" alt="Aero Pop bubbles drifting over green hills"></div><div class="cap"><span class="t">Aero Pop</span><span class="d">An idle game about one very satisfying pop</span></div></a>
-      <a class="tile t-shoot" href="shoot/index.html"><div class="shot"><img class="ph" src="assets/img/shoot-history-dark.webp" alt="Shoot conversation history in the dark theme"></div><div class="cap"><span class="t">Shoot</span><span class="d">Android prompt bar for the AI on your own PC</span></div></a>
-      <a class="tile t-rico" href="ricochet-press/index.html"><div class="shot"><img class="ph" src="assets/img/ricochet-3.webp" alt="Ricochet Press aiming a shot"></div><div class="cap"><span class="t">Ricochet Press</span><span class="d">Brick breaker roguelike, printed in two inks</span></div></a>
-      <a class="tile t-dark" href="darkcull/index.html"><div class="shot"><img class="ph" src="assets/img/darkcull-m2.webp" alt="DarkCull rating a photo five stars with a swipe"></div><div class="cap"><span class="stars" aria-hidden="true">★★★★★</span><span class="t">DarkCull</span><span class="d">Swipe-to-rate photo culling for darktable</span></div></a>
-      <a class="tile t-octo" href="octo/index.html"><div class="shot"><img class="ph" src="assets/img/octo-1.webp" alt="OCTO loop map with four instruments on strings"></div><div class="cap"><div class="sq" aria-hidden="true"><i style="background:#F2B8A0"></i><b></b><i style="background:#A9C4EE"></i><b></b><i style="background:#C9B8E8"></i><b></b><i style="background:#A8D8C8"></i></div><span class="t">OCTO</span><span class="d">Touch-first loop maker for the phone</span></div></a>
+      <a class="tile big t-pocki" href="pockimusi/index.html"><div class="shot"><canvas class="sky" data-n="160"></canvas><img src="assets/img/pocki-harp-play.webp" alt="Pockimusi chord harp screen"></div><div class="cap"><span class="tag">Music · handheld, PC, Android, browser</span><span class="t">Pockimusi</span><span class="d">Make beats and loops with the buttons on a pocket game console</span></div></a>
+      <a class="tile big t-type" href="typeflow/index.html"><div class="shot"><img src="assets/img/typeflow-flow.webp" alt="TypeFlow glowing deep in flow"></div><div class="cap"><span class="tag">Game · play in browser</span><span class="t">typeflow</span><span class="d">Typing trainer that grows from one word to 1,000</span></div></a>
+      <a class="tile t-locket" href="empty-locket/index.html"><div class="shot"><img src="assets/img/locket-harbour-golden.webp" alt="Empty Locket harbour in golden evening light"></div><div class="cap"><span class="tag">Game · in progress</span><span class="t">Empty Locket</span><span class="d">Three days on an island, and one thing you can keep</span></div></a>
+      <a class="tile t-aero" href="aero-pop/index.html"><div class="shot"><img src="assets/img/aero-play.webp" alt="Aero Pop bubbles drifting over green hills"></div><div class="cap"><span class="tag">Game · play in browser</span><span class="t">Aero Pop</span><span class="d">An idle game about one very satisfying pop</span></div></a>
+      <a class="tile t-shoot" href="shoot/index.html"><div class="shot"><img class="ph" src="assets/img/shoot-history-dark.webp" alt="Shoot conversation history in the dark theme"></div><div class="cap"><span class="tag">Android · personal, no download</span><span class="t">Shoot</span><span class="d">Android prompt bar for the AI on your own PC</span></div></a>
+      <a class="tile t-rico" href="ricochet-press/index.html"><div class="shot"><img class="ph" src="assets/img/ricochet-3.webp" alt="Ricochet Press aiming a shot"></div><div class="cap"><span class="tag">Game · play in browser</span><span class="t">Ricochet Press</span><span class="d">Brick breaker roguelike, printed in two inks</span></div></a>
+      <a class="tile t-dark" href="darkcull/index.html"><div class="shot"><img class="ph" src="assets/img/darkcull-m2.webp" alt="DarkCull rating a photo five stars with a swipe"></div><div class="cap"><span class="tag">Photos · runs in browser</span><span class="t">DarkCull</span><span class="d">Swipe to sort your photos, with ratings saved for darktable</span></div></a>
+      <a class="tile t-octo" href="octo/index.html"><div class="shot"><img class="ph" src="assets/img/octo-1.webp" alt="OCTO loop map with four instruments on strings"></div><div class="cap"><div class="sq" aria-hidden="true"><i style="background:#F2B8A0"></i><b></b><i style="background:#A9C4EE"></i><b></b><i style="background:#C9B8E8"></i><b></b><i style="background:#A8D8C8"></i></div><span class="tag">Music · runs in browser</span><span class="t">OCTO</span><span class="d">Make music loops by touch on your phone</span></div></a>
     </div>
   </main>
   <footer class="foot"><span>More projects on the way.</span><a href="https://github.com/nowitstime">github.com/nowitstime</a></footer>
