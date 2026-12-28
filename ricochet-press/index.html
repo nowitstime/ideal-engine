@@ -30,7 +30,9 @@ body::after{content:"";position:absolute;inset:0;background:radial-gradient(circ
 .rbtn{display:inline-block;background:var(--g2);color:var(--paper);padding:14px 26px;font-weight:700;text-decoration:none;text-transform:uppercase;letter-spacing:.14em;box-shadow:5px 5px 0 var(--p);transition:transform .1s,box-shadow .1s}
 .rbtn:focus-visible{outline:3px solid #1b1b1d}
 .rbtn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--p)}
-.rphone{border:3px solid var(--g);box-shadow:8px 8px 0 var(--p);max-width:280px;width:100%;margin-left:auto}
+.rphone{border:3px solid var(--g);box-shadow:8px 8px 0 var(--p);max-width:280px;width:100%;margin-left:auto;--ratio:9/17}
+.rphone.on{max-width:380px}
+.rphone .embed-go span{background:var(--g2);color:var(--paper);border:0;border-radius:0;box-shadow:4px 4px 0 var(--p);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
 h2{font-size:13px;text-transform:uppercase;letter-spacing:.14em;margin:0 0 12px}
 .classes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-bottom:36px}
 .classes div{border:2px solid var(--g);padding:12px 14px;background:var(--paper)}
@@ -41,6 +43,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.14em;margin:0 0 12px}
 .strip img{width:min(240px,calc(50% - 8px));border:2px solid var(--g)}
 .foot{border-top:2px dashed var(--g)}
 @media (max-width:760px){.classes{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.rphone{margin:0 auto}}
+.embed.rphone.full{max-width:none;margin:0;border:0;box-shadow:none}
 </style>
 </head>
 <body>
@@ -51,9 +54,9 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.14em;margin:0 0 12px}
       <div>
         <h1 class="mis" data-t="Ricochet&#10;Press"><span>Ricochet</span><span>Press</span></h1>
         <p class="lede">A turn-based, aim-and-shoot brick breaker roguelike for phones held in portrait. Break bricks before they reach the bottom, and grab orbs along the way.</p>
-        <a class="rbtn" href="https://nowitstime.github.io/silver-barnacle/">New run</a>
+        <a class="rbtn" data-play href="https://nowitstime.github.io/silver-barnacle/">New run</a>
       </div>
-      <img class="rphone" src="../assets/img/ricochet-3.webp" alt="Aiming the first shot at depth 1, Meadow">
+      <div class="embed rphone" data-src="https://nowitstime.github.io/silver-barnacle/" data-title="Ricochet Press"><img src="../assets/img/ricochet-3.webp" alt="Aiming the first shot at depth 1, Meadow" width="560" height="1212"><a class="embed-go" href="https://nowitstime.github.io/silver-barnacle/"><span>Tap to play</span></a></div>
     </section>
     <h2>Six classes to start from</h2>
     <div class="classes">
@@ -68,5 +71,6 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.14em;margin:0 0 12px}
   </main>
   <footer class="foot"><span>PWA · TypeScript · Canvas</span><a href="../darkcull/index.html">DarkCull →</a></footer>
 </div>
+<script src="../assets/embed.js"></script>
 </body>
 </html>

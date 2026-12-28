@@ -112,6 +112,8 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .web{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px 40px;padding:26px;margin-bottom:44px;border:1px dashed #e8c66a99;border-radius:12px;background:#0b0e1ccc}
 .badge{display:inline-flex;align-items:center;gap:8px;font:700 11px "Chakra Petch",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#1a1204;background:#f5b23d;padding:5px 10px;border-radius:4px;margin-bottom:12px}
+.web .embed{grid-column:1/-1;justify-self:center;width:100%;max-width:760px;--ratio:4/3;border:1px solid var(--rule);border-radius:10px}
+.web .embed.full{max-width:none;justify-self:stretch;border:0;border-radius:0}
 .web p{margin:0 0 12px;color:var(--soft)}
 .limits{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .limits li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;font-size:14px;color:var(--soft)}
@@ -138,7 +140,7 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
       <div>
         <p class="lede">Every instrument turns the same D-pad and four buttons into a new way to play. You learn one by pressing buttons, not by reading menus. It's made for retro handhelds like the Anbernic RG35XX Plus, and it runs on a computer too.</p>
         <div class="spec ch"><span>RG35XX Plus</span><span>Steam Deck</span><span>Windows · Mac · Linux</span><span>Android</span><span>Browser test build</span></div>
-        <div class="ctas"><a class="get solid" href="https://github.com/nowitstime/pockimusi/releases">✦ Download</a><a class="get" href="#try">Try it in your browser</a></div>
+        <div class="ctas"><a class="get solid" href="https://github.com/nowitstime/pockimusi/releases">✦ Download</a><a class="get" data-play href="#try">Try it in your browser</a></div>
       </div>
     </section>
 
@@ -150,12 +152,13 @@ h1{font:500 clamp(40px,6vw,72px)/1 "Chakra Petch",sans-serif;letter-spacing:.16e
     <p class="hint">Pick an instrument above to see what the D-pad, face buttons and shoulder buttons do on it. Labels match the app.</p>
 
     <section class="web" id="try" aria-labelledby="tryTitle">
+      <div class="embed" data-src="https://nowitstime.github.io/pockimusi/" data-title="Pockimusi" data-only=".pm-bezel" data-pad><img src="../assets/img/pocki-drums-pattern.webp" alt="Pockimusi drums screen with a pattern playing" width="960" height="720"><a class="embed-go" href="https://nowitstime.github.io/pockimusi/"><span>Tap to play with sound</span></a></div>
       <div>
         <span class="badge">✦ Test build · rough edges</span>
         <h3 class="big" id="tryTitle">Try it in your browser.</h3>
-        <p>There's an early web version so you can try Pockimusi without a handheld. It's a test build, so expect parts of it not to work.</p>
+        <p>There's an early web version so you can hear Pockimusi without a handheld. On a phone you get touch buttons. It's a test build, so expect parts of it not to work.</p>
         <p>For the full experience, download a release for your handheld or computer.</p>
-        <div class="ctas"><a class="get solid" href="https://nowitstime.github.io/pockimusi/">Open the test build →</a><a class="get" href="https://github.com/nowitstime/pockimusi/releases">Download a release</a></div>
+        <div class="ctas"><a class="get solid" data-play href="https://nowitstime.github.io/pockimusi/">Play it here</a><a class="get" href="https://github.com/nowitstime/pockimusi/releases">Download a release</a></div>
       </div>
       <div>
         <h2 class="sec">Known limits in the browser</h2>
@@ -413,5 +416,6 @@ INSTRUMENTS.forEach((ins, i) => {
 });
 draw(current);
 </script>
+<script src="../assets/embed.js"></script>
 </body>
 </html>

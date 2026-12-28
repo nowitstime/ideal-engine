@@ -39,6 +39,7 @@ h1{font:700 clamp(26px,4vw,36px)/1.1 "JetBrains Mono",monospace;color:var(--cy);
 .wpm span{font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:.14em}
 .tbtn{display:inline-block;margin-top:26px;border:1px solid var(--cy);color:var(--cy);padding:12px 22px;border-radius:6px;font:700 13px "JetBrains Mono",monospace;text-decoration:none;box-shadow:0 0 24px -6px var(--cy)}
 .tbtn:hover{background:#38bdf81a}
+.embed{display:none;border:1px solid var(--line);border-radius:10px;margin-bottom:56px}
 h2{font:700 12px "JetBrains Mono",monospace;color:var(--cy);text-transform:uppercase;letter-spacing:.16em;margin:0 0 14px}
 .shots2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:56px}
 .shots2 figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg2)}
@@ -82,8 +83,10 @@ h2{font:700 12px "JetBrains Mono",monospace;color:var(--cy);text-transform:upper
       <div class="line" id="tfLine" aria-label="feel the keys settle under your hands as the words begin to flow"></div>
       <p class="try" id="tfTry">Start typing the line to take over.</p>
       <div class="wpm"><div><b id="tfW">0</b><span>wpm</span></div><div><b>1,000</b><span>words</span></div><div><b>5</b><span>finger groups</span></div><div><b>0</b><span>dependencies</span></div></div>
-      <a class="tbtn" href="https://nowitstime.github.io/typeflow/">start typing ↵</a>
+      <a class="tbtn" data-play href="https://nowitstime.github.io/typeflow/">start typing ↵</a>
     </section>
+
+    <div class="embed" data-src="https://nowitstime.github.io/typeflow/" data-title="TypeFlow"></div>
 
     <h2>// two ways to play</h2>
     <div class="shots2">
@@ -168,5 +171,6 @@ h2{font:700 12px "JetBrains Mono",monospace;color:var(--cy);text-transform:upper
   setGlow(0); render(0); setTimeout(step, 500);
 })();
 </script>
+<script src="../assets/embed.js"></script>
 </body>
 </html>
