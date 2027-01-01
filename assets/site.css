@@ -17,3 +17,24 @@ canvas.sky{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-ev
 @keyframes blink{50%{opacity:0}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Playable embeds (assets/embed.js). A page sets the shape with --ratio. */
+.embed{position:relative;overflow:hidden;background:#000}
+.embed>img{width:100%}
+.embed-go{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none;outline-offset:-6px}
+.embed-go>span{background:#000c;color:#fff;border:2px solid #fff;border-radius:999px;padding:12px 24px;font-weight:600;font-size:17px}
+.embed-go:hover>span{background:#000}
+.embed.embed.on{display:flex;flex-direction:column}
+.embed.on>img,.embed.on>.embed-go{display:none}
+.embed iframe{display:block;width:100%;aspect-ratio:var(--ratio,16/10);border:0;background:#000}
+.embed.loading::after{content:"Loading…";position:absolute;left:0;right:0;top:50%;text-align:center;color:#fff;font:600 16px system-ui,sans-serif;pointer-events:none}
+.embed-bar{display:flex;align-items:center;gap:4px;padding:4px 6px 4px 14px;background:#111;color:#fff;font:500 14px system-ui,sans-serif}
+.embed-bar b{margin-right:auto;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.embed-bar a,.embed-bar button{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:0;background:none;color:#fff;font:inherit;text-decoration:none;cursor:pointer;border-radius:8px}
+.embed-bar a:hover,.embed-bar button:hover{background:#ffffff24}
+.embed.embed.full{position:fixed;inset:0;z-index:100;width:auto;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;padding-top:env(safe-area-inset-top,0px)}
+.embed.full iframe{flex:1 1 0;min-height:0;aspect-ratio:auto}
+.embed-lock{overflow:hidden}
+.embed-pad{display:grid;gap:8px;padding:14px 12px calc(18px + env(safe-area-inset-bottom,0px));background:#111;touch-action:none;user-select:none;-webkit-user-select:none;grid-template-columns:repeat(3,minmax(0,1fr)) 12px repeat(3,minmax(0,1fr));grid-template-areas:"l1 l2 l2 . r2 r2 r1" ". up . . . x ." "left . right . y . a" ". down . . . b ." "sel sel sel . start start start"}
+.embed-pad button{min-height:50px;padding:0;border:1px solid #ffffff3d;border-radius:12px;background:#1d2030;color:#fff;font:600 15px system-ui,sans-serif;touch-action:none;-webkit-tap-highlight-color:transparent}
+.embed-pad button.down{background:#fff;color:#000}
+@media (max-width:760px){.embed-bar button:nth-of-type(1){display:none}}
